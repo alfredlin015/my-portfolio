@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --bg: #09090b;
+  --card: #18181b;
+  --card-hover: #27272a;
+  --border: #27272a;
+}
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Modern glass / card styles */
+.glass {
+  background: rgba(24, 24, 27, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(63, 63, 70, 0.5);
+}
+
+/* Project card hover effect */
+.project-card {
+  transition: transform 0.2s cubic-bezier(0.23, 1.0, 0.32, 1), 
+              box-shadow 0.2s cubic-bezier(0.23, 1.0, 0.32, 1),
+              border-color 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  border-color: #3f3f46;
+}
+
+/* Skill pill */
+.skill-pill {
+  transition: all 0.2s cubic-bezier(0.23, 1.0, 0.32, 1);
+}
+
+.skill-pill:hover {
+  background-color: #27272a;
+  transform: translateY(-1px);
+  border-color: #3f3f46;
+}
+
+/* Navbar styles */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #fff;
+}
+
+.nav-link:after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--accent);
+  transition: width 0.2s cubic-bezier(0.23, 1.0, 0.32, 1);
+}
+
+.nav-link:hover:after {
+  width: 100%;
+}
+
+/* Active nav */
+.nav-link.active:after {
+  width: 100%;
+}
+
+/* Modal */
+.modal {
+  animation: modalEnter 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Timeline */
+.timeline-dot {
+  transition: all 0.2s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Contact form */
+.form-input {
+  transition: all 0.2s ease;
+  background-color: #18181b;
+  border: 1px solid #27272a;
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Beautiful gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Section heading */
+.section-heading {
+  position: relative;
+  display: inline-block;
+}
+
+.section-heading:after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(to right, var(--accent), transparent);
+  border-radius: 3px;
+}
+
+/* Mobile menu */
+.mobile-menu {
+  animation: slideDown 0.3s cubic-bezier(0.23, 1.0, 0.32, 1);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Project filter buttons */
+.filter-btn {
+  transition: all 0.15s ease;
+}
+
+.filter-btn.active {
+  background-color: #27272a;
+  color: white;
+  border-color: #3f3f46;
+}
+
+/* Custom scrollbar for modal */
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-content::-webkit-scrollbar-thumb {
+  background-color: #3f3f46;
+  border-radius: 3px;
+}
